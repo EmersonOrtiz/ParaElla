@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para una amiga especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            text-align: center;
+            font-size: 80px;
+            color: #e91e63;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .qualities {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .quality-item {
+            color: #555;
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .quality-item:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.3em;
+            color: #764ba2;
+            font-style: italic;
+        }
+
+        .stars {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .message {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        
+        <h1>Para Jasmin ✨</h1>
+        
+        <div class="message">
+            <p>Jasmin,</p>
+            <p style="margin-top: 20px;">
+                A veces las palabras se quedan cortas para expresar lo que siento. Pero quiero que sepas algo:
+                eres de esas personas que no se encuentran fácilmente. No solo eres increíblemente bella por fuera,
+                sino que tu belleza interior es aún más impresionante. Tu corazón, tu forma de ser, tu energía...
+                todo en ti es genuino y especial.
+            </p>
+        </div>
+
+        <div class="qualities">
+            <div class="quality-item">Eres hermosa, y no hablo solo de lo físico (aunque también), sino de esa belleza que irradia desde tu alma</div>
+            <div class="quality-item">Tu bondad es real, no fingida. Eres buena gente de verdad, de las que ya no quedan muchas</div>
+            <div class="quality-item">Tienes algo especial que hace que cualquiera quiera estar cerca de ti</div>
+            <div class="quality-item">Tu autenticidad es refrescante en un mundo lleno de máscaras</div>
+            <div class="quality-item">Me haces sentir afortunado solo con saber que existes y que estás en mi vida</div>
+        </div>
+
+        <div class="stars">✨ ⭐ ✨</div>
+
+        <div class="message">
+            <p>
+                En serio Jasmin, no exagero cuando digo que eres increíble. Eres bella, eres buena persona,
+                tienes un corazón enorme y una luz propia que hace brillar todo a tu alrededor. 
+            </p>
+            <p style="margin-top: 15px; font-weight: bold; color: #764ba2; font-size: 1.3em;">
+                Te estimo muchísimo y te quiero de verdad. Eres importante para mí, más de lo que imaginas. 💕
+            </p>
+            <p style="margin-top: 15px; font-style: italic; color: #555;">
+                Nunca cambies, porque así como eres, eres perfecta.
+            </p>
+        </div>
+
+        <div class="signature">
+            Con todo mi cariño sincero 💜
+        </div>
+    </div>
+
+    <script>
+        // Añadir efecto de partículas flotantes
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.fontSize = '20px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1000';
+            particle.textContent = ['💜', '💖', '✨', '⭐'][Math.floor(Math.random() * 4)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '100vh';
+            particle.style.opacity = '0.7';
+            
+            document.body.appendChild(particle);
+            
+            const duration = 4000 + Math.random() * 3000;
+            const startTime = Date.now();
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = elapsed / duration;
+                
+                if (progress < 1) {
+                    particle.style.transform = `translateY(-${progress * 120}vh) translateX(${Math.sin(progress * 10) * 50}px)`;
+                    particle.style.opacity = 0.7 * (1 - progress);
+                    requestAnimationFrame(animate);
+                } else {
+                    particle.remove();
+                }
+            }
+            
+            animate();
+        }
+        
+        setInterval(createParticle, 800);
+    </script>
+</body>
+</html>
